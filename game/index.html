@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Sandbox — 物理沙盒</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">●</span>
+    <div>
+      <h1>Physics Sandbox</h1>
+      <p class="subtitle">物理沙盒 · drag, drop, stack, play</p>
+    </div>
+  </div>
+
+  <div class="tools" role="toolbar" aria-label="Tools">
+    <button class="tool-btn active" data-tool="ball" title="Ball — drag to set size &amp; throw (1)">⚽ Ball</button>
+    <button class="tool-btn" data-tool="box" title="Box — drag to set size &amp; throw (2)">▦ Box</button>
+    <button class="tool-btn" data-tool="plank" title="Plank — drag to set length &amp; throw (3)">▬ Plank</button>
+    <button class="tool-btn" data-tool="move" title="Move — drag a body to pick it up and throw it (4)">✋ Move</button>
+    <button class="tool-btn" data-tool="freeze" title="Freeze — click a body to pin / unpin it (5)">❄ Freeze</button>
+    <button class="tool-btn" data-tool="erase" title="Erase — click a body to delete it (6)">⌫ Erase</button>
+  </div>
+
+  <div class="controls">
+    <button id="pause-btn" title="Pause / resume (Space)">⏸ Pause</button>
+    <button id="clear-btn" title="Remove all bodies (C)">🧹 Clear</button>
+    <button id="demo-btn" title="Build a demo tower">🏰 Demo</button>
+    <button id="ground-btn" class="toggle on" title="Toggle the floor">▬ Ground: On</button>
+  </div>
+</header>
+
+<div class="gravity-bar">
+  <label class="gravity-label">Gravity <span id="gravity-value">900</span></label>
+  <input id="gravity-slider" type="range" min="0" max="2000" step="50" value="900" aria-label="Gravity strength">
+  <div class="dir-buttons" role="group" aria-label="Gravity direction">
+    <button class="dir-btn active" data-dir="down" title="Gravity down">↓</button>
+    <button class="dir-btn" data-dir="up" title="Gravity up">↑</button>
+    <button class="dir-btn" data-dir="left" title="Gravity left">←</button>
+    <button class="dir-btn" data-dir="right" title="Gravity right">→</button>
+  </div>
+  <span class="spacer"></span>
+  <span class="stat" id="count-label">Objects: 0 / 120</span>
+  <span class="stat" id="fps-label">60 fps</span>
+</div>
+
+<main class="stage">
+  <canvas id="game" width="1120" height="640" aria-label="Physics sandbox canvas"></canvas>
+</main>
+
+<footer class="help">
+  <strong>How to play:</strong>
+  Pick a tool, then <b>drag on the canvas</b> — the drag sets the size, and a quick flick throws it.
+  <b>Move</b> grabs any body, <b>Freeze</b> pins it in place (click again to unpin),
+  <b>Erase</b> deletes it. Keys: <kbd>1</kbd>–<kbd>6</kbd> tools, <kbd>Space</kbd> pause, <kbd>C</kbd> clear, <kbd>D</kbd> demo tower.
+  Everything runs offline in your browser — no network, no libraries, just Canvas 2D and a hand-written physics engine.
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
